@@ -1,0 +1,34 @@
+{
+  "spec_version": "0.1",
+  "event_id": "RCV-E003",
+  "circulation_id": "RCV-C001",
+  "event_type": "structure_creation",
+  "timestamp": "2026-12-02T08:05:00Z",
+  "actor_id": "human://designer-001",
+  "parent_event_ids": [
+    "RCV-E002"
+  ],
+  "source": {
+    "protocol": "SAP",
+    "version": "0.1",
+    "record_id": "SAP-ASSET-001"
+  },
+  "measurements": [
+    {
+      "unit": "SP",
+      "amount": 10,
+      "method_id": "example-sp-method-v1",
+      "status": "estimated"
+    }
+  ],
+  "payload": {
+    "structure_id": "SAP-ASSET-001",
+    "structure_name": "HIC Architecture",
+    "parent_structure_ids": [
+      "SAP-ASSET-100",
+      "SAP-ASSET-101"
+    ]
+  },
+  "description": "Registration of a structural asset created through human-AI collaboration and derived from existing structural assets.",
+  "visibility": "public"
+}
