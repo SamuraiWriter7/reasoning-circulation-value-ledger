@@ -1,0 +1,30 @@
+{
+  "spec_version": "0.1",
+  "event_id": "RCV-E004",
+  "circulation_id": "RCV-C001",
+  "event_type": "attribution",
+  "timestamp": "2026-12-02T08:06:00Z",
+  "actor_id": "human://designer-001",
+  "parent_event_ids": [
+    "RCV-E003"
+  ],
+  "source": {
+    "protocol": "Royalty OS",
+    "version": "0.1",
+    "record_id": "ATTR-001"
+  },
+  "measurements": [],
+  "payload": {
+    "structure_id": "SAP-ASSET-001",
+    "contributor_id": "human://designer-001",
+    "attribution_type": "intellectual_contribution",
+    "attribution_status": "estimated",
+    "contribution_ratio": 0.4
+  },
+  "evidence_refs": [
+    "evidence://design-record-001",
+    "evidence://question-origin-001"
+  ],
+  "description": "Recording an estimated intellectual contribution to the HIC Architecture without establishing legal ownership or royalty entitlement.",
+  "visibility": "public"
+}
