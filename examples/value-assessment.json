@@ -1,0 +1,33 @@
+{
+  "spec_version": "0.1",
+  "event_id": "RCV-E007",
+  "circulation_id": "RCV-C001",
+  "event_type": "value_assessment",
+  "timestamp": "2026-12-02T08:20:00Z",
+  "actor_id": "human://designer-001",
+  "parent_event_ids": [
+    "RCV-E004",
+    "RCV-E005",
+    "RCV-E006"
+  ],
+  "measurements": [
+    {
+      "unit": "KV",
+      "amount": 100,
+      "method_id": "example-kv-method-v1",
+      "status": "estimated"
+    }
+  ],
+  "payload": {
+    "assessment_id": "VALUE-001",
+    "structure_id": "SAP-ASSET-001",
+    "value_state": "assessed"
+  },
+  "evidence_refs": [
+    "evidence://design-record-001",
+    "evidence://execution-report-001",
+    "evidence://structure-reuse-record-001"
+  ],
+  "description": "Illustrative knowledge value assessment of the HIC Architecture based on recorded contribution, execution, and structural reuse activities without claiming realized economic value.",
+  "visibility": "public"
+}
