@@ -1,0 +1,304 @@
+[
+  {
+    "spec_version": "0.1",
+    "event_id": "RCV-E001",
+    "circulation_id": "RCV-C001",
+    "event_type": "question_origin",
+    "timestamp": "2026-12-02T07:59:00Z",
+    "actor_id": "human://designer-001",
+    "parent_event_ids": [],
+    "source": {
+      "protocol": "QuestionTube",
+      "version": "0.1",
+      "record_id": "Q-001"
+    },
+    "measurements": [],
+    "payload": {
+      "question_id": "Q-001",
+      "question_text": "How can intelligence circulation be audited?"
+    },
+    "description": "Registration of the original human question initiating an intellectual circulation.",
+    "visibility": "public"
+  },
+  {
+    "spec_version": "0.1",
+    "event_id": "RCV-E002",
+    "circulation_id": "RCV-C001",
+    "event_type": "reasoning_consumption",
+    "timestamp": "2026-12-02T08:00:00Z",
+    "actor_id": "agent://reasoning-agent-001",
+    "parent_event_ids": [
+      "RCV-E001"
+    ],
+    "source": {
+      "protocol": "RRAP",
+      "version": "0.1",
+      "record_id": "RRAP-R001"
+    },
+    "measurements": [
+      {
+        "unit": "RP",
+        "amount": 500,
+        "method_id": "example-rp-method-v1",
+        "status": "estimated"
+      }
+    ],
+    "payload": {
+      "reasoning_id": "REASONING-001"
+    },
+    "description": "Recording the estimated reasoning resource consumption associated with the original human question.",
+    "visibility": "public"
+  },
+  {
+    "spec_version": "0.1",
+    "event_id": "RCV-E003",
+    "circulation_id": "RCV-C001",
+    "event_type": "structure_creation",
+    "timestamp": "2026-12-02T08:05:00Z",
+    "actor_id": "human://designer-001",
+    "parent_event_ids": [
+      "RCV-E002"
+    ],
+    "source": {
+      "protocol": "SAP",
+      "version": "0.1",
+      "record_id": "SAP-ASSET-001"
+    },
+    "measurements": [
+      {
+        "unit": "SP",
+        "amount": 10,
+        "method_id": "example-sp-method-v1",
+        "status": "estimated"
+      }
+    ],
+    "payload": {
+      "structure_id": "SAP-ASSET-001",
+      "structure_name": "HIC Architecture",
+      "parent_structure_ids": [
+        "SAP-ASSET-100",
+        "SAP-ASSET-101"
+      ]
+    },
+    "description": "Registration of a structural asset created through human-AI collaboration and derived from existing structural assets.",
+    "visibility": "public"
+  },
+  {
+    "spec_version": "0.1",
+    "event_id": "RCV-E004",
+    "circulation_id": "RCV-C001",
+    "event_type": "attribution",
+    "timestamp": "2026-12-02T08:06:00Z",
+    "actor_id": "human://designer-001",
+    "parent_event_ids": [
+      "RCV-E003"
+    ],
+    "source": {
+      "protocol": "Royalty OS",
+      "version": "0.1",
+      "record_id": "ATTR-001"
+    },
+    "measurements": [],
+    "payload": {
+      "structure_id": "SAP-ASSET-001",
+      "contributor_id": "human://designer-001",
+      "attribution_type": "intellectual_contribution",
+      "attribution_status": "estimated",
+      "contribution_ratio": 0.4
+    },
+    "evidence_refs": [
+      "evidence://design-record-001",
+      "evidence://question-origin-001"
+    ],
+    "description": "Recording an estimated intellectual contribution to the HIC Architecture without establishing legal ownership or royalty entitlement.",
+    "visibility": "public"
+  },
+  {
+    "spec_version": "0.1",
+    "event_id": "RCV-E005",
+    "circulation_id": "RCV-C001",
+    "event_type": "execution",
+    "timestamp": "2026-12-02T08:10:00Z",
+    "actor_id": "human://designer-001",
+    "parent_event_ids": [
+      "RCV-E003"
+    ],
+    "measurements": [
+      {
+        "unit": "EP",
+        "amount": 1,
+        "method_id": "example-ep-method-v1",
+        "status": "measured"
+      }
+    ],
+    "payload": {
+      "execution_id": "EXEC-001",
+      "structure_id": "SAP-ASSET-001",
+      "execution_status": "completed"
+    },
+    "evidence_refs": [
+      "evidence://execution-report-001"
+    ],
+    "description": "Illustrative record of a completed experimental application of the HIC Architecture under human supervision.",
+    "visibility": "public"
+  },
+  {
+    "spec_version": "0.1",
+    "event_id": "RCV-E006",
+    "circulation_id": "RCV-C001",
+    "event_type": "structure_reuse",
+    "timestamp": "2026-12-02T08:15:00Z",
+    "actor_id": "human://designer-001",
+    "parent_event_ids": [
+      "RCV-E003"
+    ],
+    "measurements": [
+      {
+        "unit": "CF",
+        "amount": 1,
+        "method_id": "example-cf-method-v1",
+        "status": "measured"
+      }
+    ],
+    "payload": {
+      "reuse_id": "REUSE-001",
+      "structure_id": "SAP-ASSET-001",
+      "reuse_purpose": "Reuse of the HIC Architecture in a new intelligence circulation specification."
+    },
+    "evidence_refs": [
+      "evidence://structure-reuse-record-001"
+    ],
+    "description": "Illustrative record of structural asset reuse without assuming resource savings or realized economic value.",
+    "visibility": "public"
+  },
+  {
+    "spec_version": "0.1",
+    "event_id": "RCV-E007",
+    "circulation_id": "RCV-C001",
+    "event_type": "value_assessment",
+    "timestamp": "2026-12-02T08:20:00Z",
+    "actor_id": "human://designer-001",
+    "parent_event_ids": [
+      "RCV-E004",
+      "RCV-E005",
+      "RCV-E006"
+    ],
+    "measurements": [
+      {
+        "unit": "KV",
+        "amount": 100,
+        "method_id": "example-kv-method-v1",
+        "status": "estimated"
+      }
+    ],
+    "payload": {
+      "assessment_id": "VALUE-001",
+      "structure_id": "SAP-ASSET-001",
+      "value_state": "assessed"
+    },
+    "evidence_refs": [
+      "evidence://design-record-001",
+      "evidence://execution-report-001",
+      "evidence://structure-reuse-record-001"
+    ],
+    "description": "Illustrative knowledge value assessment of the HIC Architecture based on recorded contribution, execution, and structural reuse activities without claiming realized economic value.",
+    "visibility": "public"
+  },
+  {
+    "spec_version": "0.1",
+    "event_id": "RCV-E008",
+    "circulation_id": "RCV-C001",
+    "event_type": "virtual_royalty",
+    "timestamp": "2026-12-02T08:25:00Z",
+    "actor_id": "human://designer-001",
+    "parent_event_ids": [
+      "RCV-E007"
+    ],
+    "source": {
+      "protocol": "Royalty OS",
+      "version": "0.1",
+      "record_id": "ROYALTY-001"
+    },
+    "measurements": [
+      {
+        "unit": "KV",
+        "amount": 100,
+        "method_id": "example-kv-method-v1",
+        "status": "estimated"
+      }
+    ],
+    "payload": {
+      "distribution_id": "DIST-001",
+      "structure_id": "SAP-ASSET-001",
+      "settlement_mode": "virtual",
+      "assessment_event_id": "RCV-E007",
+      "distribution_method_id": "example-distribution-v1",
+      "allocations": [
+        {
+          "recipient_id": "human://designer-001",
+          "ratio": 0.6
+        },
+        {
+          "recipient_id": "agent://assistant-001",
+          "ratio": 0.4
+        }
+      ]
+    },
+    "description": "Illustrative virtual distribution of assessed knowledge value without executing financial settlement or establishing legal payment obligations.",
+    "visibility": "public"
+  },
+  {
+    "spec_version": "0.1",
+    "event_id": "RCV-E009",
+    "circulation_id": "RCV-C001",
+    "event_type": "circulation_return",
+    "timestamp": "2026-12-02T08:30:00Z",
+    "actor_id": "human://designer-001",
+    "parent_event_ids": [
+      "RCV-E008"
+    ],
+    "source": {
+      "protocol": "GEAN",
+      "version": "0.1",
+      "record_id": "GEAN-RETURN-001"
+    },
+    "measurements": [
+      {
+        "unit": "CF",
+        "amount": 1,
+        "method_id": "example-return-method-v1",
+        "status": "estimated"
+      }
+    ],
+    "payload": {
+      "return_id": "RETURN-001",
+      "return_type": "virtual_value_return",
+      "structure_id": "SAP-ASSET-001"
+    },
+    "description": "Illustrative return of virtually allocated knowledge value toward subsequent intellectual activities without monetary settlement or conversion of KV into CF.",
+    "visibility": "public"
+  },
+  {
+    "spec_version": "0.1",
+    "event_id": "RCV-E010",
+    "circulation_id": "RCV-C002",
+    "event_type": "question_origin",
+    "timestamp": "2026-12-02T08:35:00Z",
+    "actor_id": "human://designer-001",
+    "parent_event_ids": [
+      "RCV-E009"
+    ],
+    "source": {
+      "protocol": "QuestionTube",
+      "version": "0.1",
+      "record_id": "Q-002"
+    },
+    "measurements": [],
+    "payload": {
+      "question_id": "Q-002",
+      "question_text": "How can reusable structural assets reduce future reasoning resource consumption?"
+    },
+    "description": "Registration of a new question originating from the return of a previous intellectual circulation.",
+    "visibility": "public"
+  }
+]
