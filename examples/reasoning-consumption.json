@@ -1,0 +1,29 @@
+{
+  "spec_version": "0.1",
+  "event_id": "RCV-E002",
+  "circulation_id": "RCV-C001",
+  "event_type": "reasoning_consumption",
+  "timestamp": "2026-12-02T08:00:00Z",
+  "actor_id": "agent://reasoning-agent-001",
+  "parent_event_ids": [
+    "RCV-E001"
+  ],
+  "source": {
+    "protocol": "RRAP",
+    "version": "0.1",
+    "record_id": "RRAP-R001"
+  },
+  "measurements": [
+    {
+      "unit": "RP",
+      "amount": 500,
+      "method_id": "example-rp-method-v1",
+      "status": "estimated"
+    }
+  ],
+  "payload": {
+    "reasoning_id": "REASONING-001"
+  },
+  "description": "Recording the estimated reasoning resource consumption associated with the original human question.",
+  "visibility": "public"
+}
