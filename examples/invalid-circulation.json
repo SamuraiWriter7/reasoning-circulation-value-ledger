@@ -1,0 +1,169 @@
+[
+  {
+    "spec_version": "0.1",
+    "event_id": "RCV-E101",
+    "circulation_id": "RCV-C101",
+    "event_type": "question_origin",
+    "timestamp": "2026-12-02T09:00:00Z",
+    "actor_id": "human://designer-001",
+    "parent_event_ids": [],
+    "measurements": [],
+    "payload": {
+      "question_id": "Q-101",
+      "question_text": "Can the ledger detect excessive cumulative virtual value distribution?"
+    },
+    "description": "Question origin for a negative accounting consistency test.",
+    "visibility": "public"
+  },
+  {
+    "spec_version": "0.1",
+    "event_id": "RCV-E102",
+    "circulation_id": "RCV-C101",
+    "event_type": "reasoning_consumption",
+    "timestamp": "2026-12-02T09:01:00Z",
+    "actor_id": "agent://reasoning-agent-001",
+    "parent_event_ids": [
+      "RCV-E101"
+    ],
+    "measurements": [
+      {
+        "unit": "RP",
+        "amount": 500,
+        "method_id": "example-rp-method-v1",
+        "status": "estimated"
+      }
+    ],
+    "payload": {
+      "reasoning_id": "REASONING-101"
+    },
+    "description": "Illustrative reasoning resource consumption.",
+    "visibility": "public"
+  },
+  {
+    "spec_version": "0.1",
+    "event_id": "RCV-E103",
+    "circulation_id": "RCV-C101",
+    "event_type": "structure_creation",
+    "timestamp": "2026-12-02T09:05:00Z",
+    "actor_id": "human://designer-001",
+    "parent_event_ids": [
+      "RCV-E102"
+    ],
+    "measurements": [
+      {
+        "unit": "SP",
+        "amount": 10,
+        "method_id": "example-sp-method-v1",
+        "status": "estimated"
+      }
+    ],
+    "payload": {
+      "structure_id": "SAP-ASSET-201",
+      "structure_name": "Virtual Distribution Validation Model"
+    },
+    "description": "Structural asset created for testing cumulative distribution constraints.",
+    "visibility": "public"
+  },
+  {
+    "spec_version": "0.1",
+    "event_id": "RCV-E104",
+    "circulation_id": "RCV-C101",
+    "event_type": "value_assessment",
+    "timestamp": "2026-12-02T09:10:00Z",
+    "actor_id": "human://designer-001",
+    "parent_event_ids": [
+      "RCV-E103"
+    ],
+    "measurements": [
+      {
+        "unit": "KV",
+        "amount": 100,
+        "method_id": "example-kv-method-v1",
+        "status": "estimated"
+      }
+    ],
+    "payload": {
+      "assessment_id": "VALUE-101",
+      "structure_id": "SAP-ASSET-201",
+      "value_state": "assessed"
+    },
+    "description": "Illustrative knowledge value assessment establishing a distribution limit of 100 KV.",
+    "visibility": "public"
+  },
+  {
+    "spec_version": "0.1",
+    "event_id": "RCV-E105",
+    "circulation_id": "RCV-C101",
+    "event_type": "virtual_royalty",
+    "timestamp": "2026-12-02T09:15:00Z",
+    "actor_id": "human://designer-001",
+    "parent_event_ids": [
+      "RCV-E104"
+    ],
+    "measurements": [
+      {
+        "unit": "KV",
+        "amount": 80,
+        "method_id": "example-kv-method-v1",
+        "status": "estimated"
+      }
+    ],
+    "payload": {
+      "distribution_id": "DIST-101",
+      "structure_id": "SAP-ASSET-201",
+      "settlement_mode": "virtual",
+      "assessment_event_id": "RCV-E104",
+      "distribution_method_id": "example-distribution-v1",
+      "allocations": [
+        {
+          "recipient_id": "human://designer-001",
+          "ratio": 0.6
+        },
+        {
+          "recipient_id": "agent://assistant-001",
+          "ratio": 0.4
+        }
+      ]
+    },
+    "description": "First virtual distribution of 80 KV within the individual assessment limit.",
+    "visibility": "public"
+  },
+  {
+    "spec_version": "0.1",
+    "event_id": "RCV-E106",
+    "circulation_id": "RCV-C101",
+    "event_type": "virtual_royalty",
+    "timestamp": "2026-12-02T09:20:00Z",
+    "actor_id": "human://designer-001",
+    "parent_event_ids": [
+      "RCV-E104"
+    ],
+    "measurements": [
+      {
+        "unit": "KV",
+        "amount": 60,
+        "method_id": "example-kv-method-v1",
+        "status": "estimated"
+      }
+    ],
+    "payload": {
+      "distribution_id": "DIST-102",
+      "structure_id": "SAP-ASSET-201",
+      "settlement_mode": "virtual",
+      "assessment_event_id": "RCV-E104",
+      "distribution_method_id": "example-distribution-v1",
+      "allocations": [
+        {
+          "recipient_id": "human://designer-001",
+          "ratio": 0.6
+        },
+        {
+          "recipient_id": "agent://assistant-001",
+          "ratio": 0.4
+        }
+      ]
+    },
+    "description": "Intentionally invalid cumulative distribution test. Total distributed value becomes 140 KV against an assessment limit of 100 KV. Expected rejection: RCV-022.",
+    "visibility": "public"
+  }
+]
