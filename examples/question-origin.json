@@ -1,0 +1,21 @@
+{
+  "spec_version": "0.1",
+  "event_id": "RCV-E001",
+  "circulation_id": "RCV-C001",
+  "event_type": "question_origin",
+  "timestamp": "2026-12-02T07:59:00Z",
+  "actor_id": "human://designer-001",
+  "parent_event_ids": [],
+  "source": {
+    "protocol": "QuestionTube",
+    "version": "0.1",
+    "record_id": "Q-001"
+  },
+  "measurements": [],
+  "payload": {
+    "question_id": "Q-001",
+    "question_text": "How can intelligence circulation be audited?"
+  },
+  "description": "Registration of the original human question initiating an intellectual circulation.",
+  "visibility": "public"
+}
