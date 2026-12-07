@@ -1,0 +1,29 @@
+{
+  "spec_version": "0.1",
+  "event_id": "RCV-E006",
+  "circulation_id": "RCV-C001",
+  "event_type": "structure_reuse",
+  "timestamp": "2026-12-02T08:15:00Z",
+  "actor_id": "human://designer-001",
+  "parent_event_ids": [
+    "RCV-E003"
+  ],
+  "measurements": [
+    {
+      "unit": "CF",
+      "amount": 1,
+      "method_id": "example-cf-method-v1",
+      "status": "measured"
+    }
+  ],
+  "payload": {
+    "reuse_id": "REUSE-001",
+    "structure_id": "SAP-ASSET-001",
+    "reuse_purpose": "Reuse of the HIC Architecture in a new intelligence circulation specification."
+  },
+  "evidence_refs": [
+    "evidence://structure-reuse-record-001"
+  ],
+  "description": "Illustrative record of structural asset reuse without assuming resource savings or realized economic value.",
+  "visibility": "public"
+}
