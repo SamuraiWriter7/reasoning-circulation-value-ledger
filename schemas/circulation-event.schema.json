@@ -1,0 +1,897 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RCV Ledger Circulation Event",
+  "description": "RCV Ledger v0.1 event schema for tracing intellectual circulation across human-AI ecosystems.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_version",
+    "event_id",
+    "circulation_id",
+    "event_type",
+    "timestamp",
+    "actor_id",
+    "parent_event_ids",
+    "measurements",
+    "visibility"
+  ],
+  "properties": {
+    "spec_version": {
+      "const": "0.1"
+    },
+    "event_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "circulation_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "event_type": {
+      "enum": [
+        "question_origin",
+        "reasoning_consumption",
+        "structure_creation",
+        "attribution",
+        "execution",
+        "structure_reuse",
+        "value_assessment",
+        "virtual_royalty",
+        "circulation_return"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actor_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "parent_event_ids": {
+      "$ref": "#/$defs/identifierArray"
+    },
+    "source": {
+      "$ref": "#/$defs/sourceReference"
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/measurement"
+      }
+    },
+    "payload": {
+      "type": "object"
+    },
+    "evidence_refs": {
+      "$ref": "#/$defs/evidenceArray"
+    },
+    "description": {
+      "type": "string"
+    },
+    "visibility": {
+      "enum": [
+        "public",
+        "restricted",
+        "private"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "question_origin"
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/questionOriginEvent"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "reasoning_consumption"
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/reasoningConsumptionEvent"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "structure_creation"
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/structureCreationEvent"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "attribution"
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/attributionEvent"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "execution"
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/executionEvent"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "structure_reuse"
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/structureReuseEvent"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "value_assessment"
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/valueAssessmentEvent"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "virtual_royalty"
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/virtualRoyaltyEvent"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "circulation_return"
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/circulationReturnEvent"
+      }
+    }
+  ],
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$(?![\\s\\S])"
+    },
+    "identifierArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/identifier"
+      }
+    },
+    "evidenceArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/identifier"
+      }
+    },
+    "requiredEvidenceArray": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/evidenceArray"
+        },
+        {
+          "minItems": 1
+        }
+      ]
+    },
+    "nonNegativeAmount": {
+      "type": "number",
+      "minimum": 0
+    },
+    "ratio": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "accountingUnit": {
+      "enum": [
+        "RP",
+        "SP",
+        "EP",
+        "KV",
+        "CF"
+      ]
+    },
+    "measurementStatus": {
+      "enum": [
+        "estimated",
+        "measured",
+        "verified"
+      ]
+    },
+    "sourceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol",
+        "version",
+        "record_id"
+      ],
+      "properties": {
+        "protocol": {
+          "$ref": "#/$defs/identifier"
+        },
+        "version": {
+          "$ref": "#/$defs/identifier"
+        },
+        "record_id": {
+          "$ref": "#/$defs/identifier"
+        }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "amount",
+        "method_id",
+        "status"
+      ],
+      "properties": {
+        "unit": {
+          "$ref": "#/$defs/accountingUnit"
+        },
+        "amount": {
+          "$ref": "#/$defs/nonNegativeAmount"
+        },
+        "method_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "status": {
+          "$ref": "#/$defs/measurementStatus"
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/evidenceArray"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "verified"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "evidence_refs"
+            ],
+            "properties": {
+              "evidence_refs": {
+                "$ref": "#/$defs/requiredEvidenceArray"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "rpMeasurement": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/measurement"
+        },
+        {
+          "properties": {
+            "unit": {
+              "const": "RP"
+            }
+          }
+        }
+      ]
+    },
+    "spMeasurement": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/measurement"
+        },
+        {
+          "properties": {
+            "unit": {
+              "const": "SP"
+            }
+          }
+        }
+      ]
+    },
+    "epMeasurement": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/measurement"
+        },
+        {
+          "properties": {
+            "unit": {
+              "const": "EP"
+            }
+          }
+        }
+      ]
+    },
+    "kvMeasurement": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/measurement"
+        },
+        {
+          "properties": {
+            "unit": {
+              "const": "KV"
+            }
+          }
+        }
+      ]
+    },
+    "cfMeasurement": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/measurement"
+        },
+        {
+          "properties": {
+            "unit": {
+              "const": "CF"
+            }
+          }
+        }
+      ]
+    },
+    "questionOriginPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question_id"
+      ],
+      "properties": {
+        "question_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "question_text": {
+          "type": "string"
+        },
+        "question_ref": {
+          "$ref": "#/$defs/identifier"
+        }
+      }
+    },
+    "reasoningConsumptionPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reasoning_id": {
+          "$ref": "#/$defs/identifier"
+        }
+      }
+    },
+    "structureCreationPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "structure_id"
+      ],
+      "properties": {
+        "structure_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "structure_name": {
+          "type": "string"
+        },
+        "parent_structure_ids": {
+          "$ref": "#/$defs/identifierArray"
+        }
+      }
+    },
+    "attributionPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "structure_id",
+        "contributor_id",
+        "attribution_type",
+        "attribution_status"
+      ],
+      "properties": {
+        "structure_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "contributor_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "attribution_type": {
+          "enum": [
+            "structural_dependency",
+            "intellectual_contribution"
+          ]
+        },
+        "attribution_status": {
+          "enum": [
+            "estimated",
+            "agreed",
+            "verified"
+          ]
+        },
+        "contribution_ratio": {
+          "$ref": "#/$defs/ratio"
+        },
+        "related_structure_ids": {
+          "$ref": "#/$defs/identifierArray"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "attribution_type": {
+                "const": "structural_dependency"
+              }
+            },
+            "required": [
+              "attribution_type"
+            ]
+          },
+          "then": {
+            "required": [
+              "related_structure_ids"
+            ],
+            "properties": {
+              "related_structure_ids": {
+                "minItems": 1
+              }
+            },
+            "not": {
+              "required": [
+                "contribution_ratio"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "executionPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "execution_id",
+        "structure_id",
+        "execution_status"
+      ],
+      "properties": {
+        "execution_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "structure_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "execution_status": {
+          "enum": [
+            "completed",
+            "failed",
+            "partial",
+            "aborted"
+          ]
+        }
+      }
+    },
+    "structureReusePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reuse_id",
+        "structure_id"
+      ],
+      "properties": {
+        "reuse_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "structure_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "reuse_purpose": {
+          "type": "string"
+        }
+      }
+    },
+    "valueAssessmentPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assessment_id",
+        "structure_id",
+        "value_state"
+      ],
+      "properties": {
+        "assessment_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "structure_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "value_state": {
+          "enum": [
+            "potential",
+            "assessed",
+            "realized"
+          ]
+        }
+      }
+    },
+    "allocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recipient_id",
+        "ratio"
+      ],
+      "properties": {
+        "recipient_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "ratio": {
+          "$ref": "#/$defs/ratio"
+        }
+      }
+    },
+    "virtualRoyaltyPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "distribution_id",
+        "structure_id",
+        "settlement_mode",
+        "assessment_event_id",
+        "distribution_method_id",
+        "allocations"
+      ],
+      "properties": {
+        "distribution_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "structure_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "settlement_mode": {
+          "const": "virtual"
+        },
+        "assessment_event_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "distribution_method_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "allocations": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/allocation"
+          }
+        }
+      }
+    },
+    "circulationReturnPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "return_id",
+        "return_type"
+      ],
+      "properties": {
+        "return_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "return_type": {
+          "enum": [
+            "knowledge_return",
+            "resource_return",
+            "structural_return",
+            "virtual_value_return"
+          ]
+        },
+        "structure_id": {
+          "$ref": "#/$defs/identifier"
+        }
+      }
+    },
+    "questionOriginEvent": {
+      "required": [
+        "payload"
+      ],
+      "properties": {
+        "payload": {
+          "$ref": "#/$defs/questionOriginPayload"
+        },
+        "measurements": {
+          "maxItems": 0
+        }
+      }
+    },
+    "reasoningConsumptionEvent": {
+      "properties": {
+        "parent_event_ids": {
+          "minItems": 1
+        },
+        "payload": {
+          "$ref": "#/$defs/reasoningConsumptionPayload"
+        },
+        "measurements": {
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/rpMeasurement"
+          }
+        }
+      }
+    },
+    "structureCreationEvent": {
+      "required": [
+        "payload"
+      ],
+      "properties": {
+        "parent_event_ids": {
+          "minItems": 1
+        },
+        "payload": {
+          "$ref": "#/$defs/structureCreationPayload"
+        },
+        "measurements": {
+          "items": {
+            "$ref": "#/$defs/spMeasurement"
+          }
+        }
+      }
+    },
+    "attributionEvent": {
+      "required": [
+        "payload"
+      ],
+      "properties": {
+        "parent_event_ids": {
+          "minItems": 1
+        },
+        "payload": {
+          "$ref": "#/$defs/attributionPayload"
+        },
+        "measurements": {
+          "maxItems": 0
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "payload": {
+                "properties": {
+                  "attribution_status": {
+                    "const": "verified"
+                  }
+                },
+                "required": [
+                  "attribution_status"
+                ]
+              }
+            },
+            "required": [
+              "payload"
+            ]
+          },
+          "then": {
+            "required": [
+              "evidence_refs"
+            ],
+            "properties": {
+              "evidence_refs": {
+                "$ref": "#/$defs/requiredEvidenceArray"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "executionEvent": {
+      "required": [
+        "payload"
+      ],
+      "properties": {
+        "parent_event_ids": {
+          "minItems": 1
+        },
+        "payload": {
+          "$ref": "#/$defs/executionPayload"
+        },
+        "measurements": {
+          "items": {
+            "$ref": "#/$defs/epMeasurement"
+          }
+        }
+      }
+    },
+    "structureReuseEvent": {
+      "required": [
+        "payload"
+      ],
+      "properties": {
+        "parent_event_ids": {
+          "minItems": 1
+        },
+        "payload": {
+          "$ref": "#/$defs/structureReusePayload"
+        },
+        "measurements": {
+          "items": {
+            "$ref": "#/$defs/cfMeasurement"
+          }
+        }
+      }
+    },
+    "valueAssessmentEvent": {
+      "required": [
+        "payload"
+      ],
+      "properties": {
+        "parent_event_ids": {
+          "minItems": 1
+        },
+        "payload": {
+          "$ref": "#/$defs/valueAssessmentPayload"
+        },
+        "measurements": {
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/kvMeasurement"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "payload": {
+                "properties": {
+                  "value_state": {
+                    "const": "realized"
+                  }
+                },
+                "required": [
+                  "value_state"
+                ]
+              }
+            },
+            "required": [
+              "payload"
+            ]
+          },
+          "then": {
+            "required": [
+              "evidence_refs"
+            ],
+            "properties": {
+              "evidence_refs": {
+                "$ref": "#/$defs/requiredEvidenceArray"
+              },
+              "measurements": {
+                "items": {
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "measured",
+                        "verified"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "virtualRoyaltyEvent": {
+      "required": [
+        "payload"
+      ],
+      "properties": {
+        "parent_event_ids": {
+          "minItems": 1
+        },
+        "payload": {
+          "$ref": "#/$defs/virtualRoyaltyPayload"
+        },
+        "measurements": {
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "$ref": "#/$defs/kvMeasurement"
+          }
+        }
+      }
+    },
+    "circulationReturnEvent": {
+      "required": [
+        "payload"
+      ],
+      "properties": {
+        "parent_event_ids": {
+          "minItems": 1
+        },
+        "payload": {
+          "$ref": "#/$defs/circulationReturnPayload"
+        },
+        "measurements": {
+          "items": {
+            "$ref": "#/$defs/cfMeasurement"
+          }
+        }
+      }
+    }
+  }
+}
