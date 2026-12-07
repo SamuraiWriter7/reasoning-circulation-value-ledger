@@ -1,0 +1,96 @@
+name: RCV Ledger Validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate RCV Ledger
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version:
+          - "3.11"
+          - "3.12"
+          - "3.13"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Display Python version
+        run: python --version
+
+      - name: Install validation dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "jsonschema[format]"
+
+      - name: Check validator syntax
+        run: |
+          python -m py_compile scripts/validate.py
+
+      - name: Validate JSON Schema
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+
+          schema_path = Path(
+              "schemas/circulation-event.schema.json"
+          )
+
+          with schema_path.open(encoding="utf-8") as file:
+              schema = json.load(file)
+
+          Draft202012Validator.check_schema(schema)
+
+          print("RCV Ledger JSON Schema is valid.")
+          PY
+
+      - name: Run complete validation suite
+        run: |
+          python scripts/validate.py
+
+      - name: Validate full circulation independently
+        run: |
+          python scripts/validate.py \
+            --file examples/full-circulation.json
+
+      - name: Verify cumulative distribution rejection
+        run: |
+          python scripts/validate.py \
+            --file examples/invalid-circulation.json \
+            --expect-error RCV-022
+
+      - name: Validation summary
+        if: success()
+        run: |
+          {
+            echo "## RCV Ledger Validation"
+            echo ""
+            echo "- Python: ${{ matrix.python-version }}"
+            echo "- JSON Schema: PASS"
+            echo "- Event validation: PASS"
+            echo "- DAG validation: PASS"
+            echo "- Accounting validation: PASS"
+            echo "- Full circulation: PASS"
+            echo "- Expected RCV-022 rejection: PASS"
+            echo "- Reference test suite: PASS"
+            echo ""
+            echo "All expected validation outcomes satisfied."
+          } >> "$GITHUB_STEP_SUMMARY"
