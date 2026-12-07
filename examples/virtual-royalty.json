@@ -1,0 +1,43 @@
+{
+  "spec_version": "0.1",
+  "event_id": "RCV-E008",
+  "circulation_id": "RCV-C001",
+  "event_type": "virtual_royalty",
+  "timestamp": "2026-12-02T08:25:00Z",
+  "actor_id": "human://designer-001",
+  "parent_event_ids": [
+    "RCV-E007"
+  ],
+  "source": {
+    "protocol": "Royalty OS",
+    "version": "0.1",
+    "record_id": "ROYALTY-001"
+  },
+  "measurements": [
+    {
+      "unit": "KV",
+      "amount": 100,
+      "method_id": "example-kv-method-v1",
+      "status": "estimated"
+    }
+  ],
+  "payload": {
+    "distribution_id": "DIST-001",
+    "structure_id": "SAP-ASSET-001",
+    "settlement_mode": "virtual",
+    "assessment_event_id": "RCV-E007",
+    "distribution_method_id": "example-distribution-v1",
+    "allocations": [
+      {
+        "recipient_id": "human://designer-001",
+        "ratio": 0.6
+      },
+      {
+        "recipient_id": "agent://assistant-001",
+        "ratio": 0.4
+      }
+    ]
+  },
+  "description": "Illustrative virtual distribution of assessed knowledge value without executing financial settlement or establishing legal payment obligations.",
+  "visibility": "public"
+}
