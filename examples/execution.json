@@ -1,0 +1,29 @@
+{
+  "spec_version": "0.1",
+  "event_id": "RCV-E005",
+  "circulation_id": "RCV-C001",
+  "event_type": "execution",
+  "timestamp": "2026-12-02T08:10:00Z",
+  "actor_id": "human://designer-001",
+  "parent_event_ids": [
+    "RCV-E003"
+  ],
+  "measurements": [
+    {
+      "unit": "EP",
+      "amount": 1,
+      "method_id": "example-ep-method-v1",
+      "status": "measured"
+    }
+  ],
+  "payload": {
+    "execution_id": "EXEC-001",
+    "structure_id": "SAP-ASSET-001",
+    "execution_status": "completed"
+  },
+  "evidence_refs": [
+    "evidence://execution-report-001"
+  ],
+  "description": "Illustrative record of a completed experimental application of the HIC Architecture under human supervision.",
+  "visibility": "public"
+}
